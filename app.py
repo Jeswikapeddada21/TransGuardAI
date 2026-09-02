@@ -188,13 +188,14 @@ st.sidebar.markdown(
 )
 
 page = st.sidebar.radio(
-    "",
+    "Navigation",
     [
         "🏠 Dashboard",
         "🔎 Analyze Transaction",
         "📜 Transaction History",
         "📊 Risk Analytics"
-    ]
+    ],
+    label_visibility="collapsed"
 )
 
 st.sidebar.markdown("---")
