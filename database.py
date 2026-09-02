@@ -1,13 +1,18 @@
+import os
 import mysql.connector
 
 
 def get_connection():
     return mysql.connector.connect(
-        host="localhost",
-        port=3306,
-        user="root",
-        password="TransGuard@123",
-        database="transguard"
+        host=os.environ.get("TIDB_HOST"),
+        port=int(os.environ.get("TIDB_PORT", "4000")),
+        user=os.environ.get("TIDB_USER"),
+        password=os.environ.get("TIDB_PASSWORD"),
+        database=os.environ.get("TIDB_DATABASE", "test"),
+        ssl_ca=os.environ.get("TIDB_CA", "isrgrootx1.pem"),
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        use_pure=True
     )
 
 
@@ -68,6 +73,7 @@ def save_transaction(transaction, result):
     connection.close()
 
     return True
+
 
 def get_transaction_history():
     connection = get_connection()
